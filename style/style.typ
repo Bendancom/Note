@@ -3,30 +3,37 @@
 #import "@preview/xyznote:0.4.0": *
 
 #let en-font = "Times New Roman"
-#let zh-font = "LXGW WenKai Mono"
+#let zh-font = "霞鶩文楷等寬"
 #let font-size = zh(5)
 #let author = "Bendancom"
+#let lang = "zh"
 
-#let style(doc,title,abstract) = {
+#let style(doc, title: content, abstract: content) = {
   set text(
-    lang: "zh",
-    font: (en-font,zh-font),
-    size: font-size
+    lang: lang,
+    font: (en-font, zh-font),
+    size: font-size,
   )
-  set document(author: author,date: auto,title: title)
 
+  set document(date: auto, author: author, title: title, description: abstract)
+
+  // math
+  show math.lt.eq: math.lt.eq.slant
+  show math.gt.eq: math.gt.eq.slant
+  show math.prec.eq: math.prec.eq.curly
+  show math.succ.eq: math.succ.eq.curly
 
   // header
   set heading(
     numbering: numbly(
       "",
-      "{2}",
-      "{2}.{3}",
-      "{2}.{3}.{4}"
+      "",
+      "{3}",
+      "{3}.{4}",
     ),
     hanging-indent: 1em,
   )
-  show heading.where(level: 1): set align(center) 
+  show heading.where(level: 1): set align(center)
   show heading: it => {
     it
     v(-1em)
@@ -40,7 +47,7 @@
 
   // par
   set par(
-    first-line-indent: (amount: 2em,all: false),
+    first-line-indent: (amount: 2em, all: false),
     spacing: 1.2em,
     leading: 0.8em,
     hanging-indent: 0em,
@@ -53,14 +60,14 @@
       "{2:a}",
       "{3:i}",
     ),
-    indent: 1em
+    indent: 1em,
   )
 
   // list
   set list(
-    indent: 1em
+    indent: 1em,
   )
-  
+
   // figure
   show figure.where(kind: image): it => {
     block[
@@ -89,14 +96,14 @@
   //table
   set table(align: center + horizon)
   show table: set align(center)
-  
+
   //grid
   set grid(gutter: 1em)
   show grid: set align(center)
 
   //raw
-  show raw: set text(font: (en-font,zh-font),size: font-size)
-  show raw.where(lang:"eg"): it => {
+  show raw: set text(font: (en-font, zh-font), size: font-size)
+  show raw.where(lang: "eg"): it => {
     block[
       #emoji.lightbulb
       #v(-1em)
@@ -104,13 +111,13 @@
     ]
   }
   show raw: set block(
-      fill: rgb("#89CFF0"),
-      radius: 1em,
-      stroke: none,
-      inset: 0%+1em,
-      outset: 0%,
-      height: auto,
-      width: 100%,
+    fill: rgb("#89CFF0"),
+    radius: 1em,
+    stroke: none,
+    inset: 0% + 1em,
+    outset: 0%,
+    height: auto,
+    width: 100%,
   )
 
   // front cover
@@ -152,7 +159,7 @@
   // outline
   show outline: set heading(numbering: none)
   show outline.entry.where(level: 1): set block(above: 1.2em)
-  show outline: set par(first-line-indent: 0em,leading: 9pt)
+  show outline: set par(first-line-indent: 0em, leading: 9pt)
   show outline.entry.where(level: 1): it => {
     text(font: ("libertinus serif", "SimSun"))[#strong[#it]]
   }
