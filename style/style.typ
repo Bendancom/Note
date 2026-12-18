@@ -36,8 +36,8 @@
   show heading.where(level: 1): set align(center)
   show heading: it => {
     it
-    v(-1em)
-    par()[#text(size: 0.0em)[#h(0.0em)]]
+    // v(-1em)
+    // par()[#text(size: 0.0em)[#h(0.0em)]]
 
     if it.level <= 2 {
       counter(figure.where(kind: image)).update(0)
@@ -47,7 +47,7 @@
 
   // par
   set par(
-    first-line-indent: (amount: 2em, all: false),
+    first-line-indent: (amount: 2em, all: true),
     spacing: 1.2em,
     leading: 0.8em,
     hanging-indent: 0em,
