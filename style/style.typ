@@ -2,7 +2,7 @@
 #import "@preview/pointless-size:0.1.2": zh
 #import "@preview/xyznote:0.4.0": *
 
-#let en-font = "Times New Roman"
+#let en-font = "Maple Mono NF"
 #let zh-font = "霞鶩文楷等寬"
 #let font-size = zh(5)
 #let author = "Bendancom"
@@ -36,8 +36,6 @@
   show heading.where(level: 1): set align(center)
   show heading: it => {
     it
-    // v(-1em)
-    // par()[#text(size: 0.0em)[#h(0.0em)]]
 
     if it.level <= 2 {
       counter(figure.where(kind: image)).update(0)
@@ -140,14 +138,12 @@
   )
 
   align(right)[
-    #set text(font: ("Times New Roman", "SimSun"))
     #block(text(weight: 700, 30pt, title))
     #line(length: 100%, stroke: 3pt) //封面横线
     #v(1em, weak: true)
   ]
 
   align(right)[
-    #set text(font: ("Libertinus Serif", "SimSun"), size: 12pt)
     #abstract
   ]
 
@@ -157,14 +153,16 @@
   ]
 
   // outline
+
+  set page(footer: none)
   show outline: set heading(numbering: none)
   show outline.entry.where(level: 1): set block(above: 1.2em)
   show outline: set par(first-line-indent: 0em, leading: 9pt)
   show outline.entry.where(level: 1): it => {
-    text(font: ("libertinus serif", "SimSun"))[#strong[#it]]
+    strong[#it]
   }
   show outline.entry: it => {
-    text(font: ("libertinus serif", "SimSun"))[#it]
+    it
   }
 
   set page(
@@ -176,6 +174,7 @@
       left: 2cm,
     ),
     numbering: "I",
+    footer: auto,
   )
   counter(page).update(1)
   outline()
